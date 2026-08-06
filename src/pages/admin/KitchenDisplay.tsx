@@ -23,6 +23,7 @@ interface Order {
 
 export default function KitchenDisplay() {
   const [orders, setOrders] = useState<Order[]>([]);
+  const [activeTab, setActiveTab] = useState<'new' | 'cooking'>('new');
 
   useEffect(() => {
     fetchActiveOrders();
@@ -152,11 +153,27 @@ export default function KitchenDisplay() {
         </div>
       </header>
 
+      {/* Mobile Tabs */}
+      <div className="lg:hidden flex bg-gray-900 mx-4 md:mx-6 mt-4 p-1 rounded-xl">
+        <button 
+          onClick={() => setActiveTab('new')}
+          className={`flex-1 py-3 text-sm font-bold font-poppins rounded-lg transition-colors flex items-center justify-center gap-2 ${activeTab === 'new' ? 'bg-blue-600 text-white shadow-md' : 'text-gray-400 hover:text-white'}`}
+        >
+          NEW ORDERS <span className="bg-white/20 px-2 py-0.5 rounded-full text-xs">{newOrders.length}</span>
+        </button>
+        <button 
+          onClick={() => setActiveTab('cooking')}
+          className={`flex-1 py-3 text-sm font-bold font-poppins rounded-lg transition-colors flex items-center justify-center gap-2 ${activeTab === 'cooking' ? 'bg-brand-orange text-black shadow-md' : 'text-gray-400 hover:text-white'}`}
+        >
+          COOKING <span className="bg-black/20 px-2 py-0.5 rounded-full text-xs">{preparingOrders.length}</span>
+        </button>
+      </div>
+
       {/* Kanban Board */}
-      <div className="p-4 md:p-6 h-auto lg:h-[calc(100vh-80px)] overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row gap-6">
+      <div className="p-4 md:p-6 h-[calc(100vh-160px)] lg:h-[calc(100vh-80px)] overflow-hidden flex flex-col lg:flex-row gap-6">
         
         {/* NEW ORDERS COLUMN */}
-        <div className="flex-1 flex flex-col bg-gray-950 rounded-2xl border border-gray-800 overflow-hidden shadow-xl">
+        <div className={`flex-1 flex flex-col bg-gray-950 rounded-2xl border border-gray-800 overflow-hidden shadow-xl ${activeTab === 'new' ? 'flex' : 'hidden lg:flex'}`}>
           <div className="bg-blue-600/20 border-b border-blue-500/30 p-4">
             <h2 className="font-poppins font-bold text-xl text-blue-400 flex items-center gap-2">
               NEW ORDERS <span className="bg-blue-500 text-white text-xs px-2 py-1 rounded-full">{newOrders.length}</span>
@@ -175,7 +192,7 @@ export default function KitchenDisplay() {
         </div>
 
         {/* PREPARING COLUMN */}
-        <div className="flex-1 flex flex-col bg-gray-950 rounded-2xl border border-gray-800 overflow-hidden shadow-xl">
+        <div className={`flex-1 flex flex-col bg-gray-950 rounded-2xl border border-gray-800 overflow-hidden shadow-xl ${activeTab === 'cooking' ? 'flex' : 'hidden lg:flex'}`}>
           <div className="bg-orange-600/20 border-b border-orange-500/30 p-4">
             <h2 className="font-poppins font-bold text-xl text-brand-orange flex items-center gap-2">
               COOKING <span className="bg-brand-orange text-black text-xs px-2 py-1 rounded-full">{preparingOrders.length}</span>
