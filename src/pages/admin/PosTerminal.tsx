@@ -133,10 +133,10 @@ export default function PosTerminal() {
   })).filter(c => c.count > 0);
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-140px)] lg:h-[calc(100vh-80px)] -mx-4 md:-mx-6 -my-4 md:-my-8 overflow-hidden bg-gray-50 relative">
+    <div className="flex flex-col lg:flex-row h-auto lg:h-[calc(100vh-80px)] -mx-4 md:-mx-6 -my-4 md:-my-8 overflow-y-auto lg:overflow-hidden bg-gray-50 relative custom-scrollbar">
       
       {/* Left Area: Menu Selection */}
-      <div className="w-full lg:w-[65%] h-[60%] lg:h-full flex flex-col border-b lg:border-b-0 lg:border-r border-gray-200 relative z-0">
+      <div className="w-full lg:w-[65%] h-[55vh] lg:h-full flex flex-col border-b lg:border-b-0 lg:border-r border-gray-200 relative z-0">
         
         {/* Search Bar */}
         <div className="p-2 md:p-4 bg-white border-b border-gray-200 shrink-0 shadow-sm">
@@ -175,7 +175,7 @@ export default function PosTerminal() {
               <button
                 key={menu.id}
                 onClick={() => addToCart(menu)}
-                className="bg-white border border-gray-200 p-3 md:p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow hover:border-brand-gold text-left flex flex-col h-full"
+                className="bg-white border border-gray-200 p-3 md:p-4 rounded-xl shadow-sm hover:shadow-md transition-shadow hover:border-brand-gold text-left flex flex-col min-h-[100px]"
               >
                 <div className="flex justify-between items-start mb-2 w-full">
                   <div className={`w-3 h-3 rounded-full mt-1 shrink-0 ${menu.is_veg ? 'bg-green-500' : 'bg-red-500'}`} />
@@ -199,7 +199,7 @@ export default function PosTerminal() {
       </div>
 
       {/* Right Area: Current Bill */}
-      <div className="w-full lg:w-[35%] h-[40%] lg:h-full bg-white flex flex-col shadow-[-4px_0_15px_rgba(0,0,0,0.05)] z-10 relative">
+      <div className="w-full lg:w-[35%] min-h-[60vh] lg:min-h-0 lg:h-full bg-white flex flex-col shadow-[-4px_0_15px_rgba(0,0,0,0.05)] z-10 relative">
         <div className="p-2 md:p-4 bg-brand-black text-brand-gold text-center font-poppins font-bold text-sm md:text-xl shrink-0">
           Current Order
         </div>
