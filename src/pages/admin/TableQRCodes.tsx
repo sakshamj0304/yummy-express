@@ -11,8 +11,8 @@ export default function TableQRCodes() {
     setQrList(Array.from({ length: numTables }, (_, i) => i + 1));
   };
 
-  // Base URL is the current origin without /admin
-  const baseUrl = window.location.origin;
+  // Always point QR code to the Customer App URL
+  const baseUrl = import.meta.env.VITE_CUSTOMER_APP_URL || 'https://yummy-express-pi.vercel.app';
 
   const handlePrint = () => {
     window.print();

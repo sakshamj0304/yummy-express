@@ -1,7 +1,7 @@
 import { useState, useEffect } from 'react';
 import { supabase } from '../../lib/supabase';
 import { useNavigate } from 'react-router-dom';
-import { ArrowLeft, Clock, Settings, MapPin, CreditCard, Heart, ShoppingBag, RotateCcw, LogOut } from 'lucide-react';
+import { ArrowLeft, Clock, Settings, MapPin, CreditCard, Heart, ShoppingBag, RotateCcw, LogOut, User, Phone } from 'lucide-react';
 import { useCartStore } from '../../store/cartStore';
 import CartDrawer from '../../components/customer/CartDrawer';
 
@@ -26,6 +26,9 @@ export default function CustomerOrders() {
   const [loading, setLoading] = useState(true);
   const [activeTab, setActiveTab] = useState('Orders');
   const [isCartOpen, setIsCartOpen] = useState(false);
+  const [editName, setEditName] = useState('');
+  const [editPhone, setEditPhone] = useState('');
+  const [isSaving, setIsSaving] = useState(false);
   const navigate = useNavigate();
   const { addItem, clearCart, items: cartItems } = useCartStore();
   const cartCount = cartItems.reduce((acc, item) => acc + item.quantity, 0);
@@ -37,6 +40,35 @@ export default function CustomerOrders() {
   const handleLogout = async () => {
     await supabase.auth.signOut();
     navigate('/');
+  };
+
+  const handleSaveProfile = async () => {
+    setIsSaving(true);
+    try {
+      const { data: { session } } = await supabase.auth.getSession();
+      if (!session) return;
+      
+      const updates = {
+        full_name: editName,
+        phone: editPhone,
+        updated_at: new Date().toISOString()
+      };
+      
+      const { error } = await supabase
+        .from('profiles')
+        .update(updates)
+        .eq('id', session.user.id);
+        
+      if (error) throw error;
+      
+      setProfile(prev => prev ? { ...prev, ...updates } : null);
+      alert('Profile updated successfully!');
+    } catch (err) {
+      console.error(err);
+      alert('Failed to update profile');
+    } finally {
+      setIsSaving(false);
+    }
   };
 
   async function fetchMyOrders() {
@@ -59,6 +91,8 @@ export default function CustomerOrders() {
         
       if (profileData) {
         setProfile(profileData);
+        setEditName(profileData.full_name || '');
+        setEditPhone(profileData.phone || '');
       }
 
       // Fetch Orders
@@ -280,10 +314,55 @@ export default function CustomerOrders() {
               </div>
             )}
             
-            {activeTab !== 'Orders' && (
+            {activeTab !== 'Orders' && activeTab !== 'Settings' && (
               <div className="flex flex-col items-center justify-center py-32 text-gray-400 animate-in fade-in duration-300">
                 <Settings size={48} className="mb-4 opacity-20" />
                 <p className="text-lg font-poppins font-medium">{activeTab} section is under construction.</p>
+              </div>
+            )}
+            
+            {activeTab === 'Settings' && (
+              <div className="animate-in fade-in duration-300 max-w-xl">
+                <h2 className="text-2xl font-bold font-poppins text-black mb-6">Profile Settings</h2>
+                <div className="space-y-6 bg-gray-50 p-6 rounded-lg border border-gray-200">
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Full Name</label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <User className="h-5 w-5 text-gray-400" />
+                      </div>
+                      <input 
+                        type="text" 
+                        value={editName}
+                        onChange={(e) => setEditName(e.target.value)}
+                        className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green transition-all"
+                        placeholder="Your full name"
+                      />
+                    </div>
+                  </div>
+                  <div>
+                    <label className="block text-sm font-semibold text-gray-700 mb-2">Phone Number</label>
+                    <div className="relative">
+                      <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
+                        <Phone className="h-5 w-5 text-gray-400" />
+                      </div>
+                      <input 
+                        type="tel" 
+                        value={editPhone}
+                        onChange={(e) => setEditPhone(e.target.value)}
+                        className="w-full pl-10 pr-4 py-3 bg-white border border-gray-300 rounded-sm focus:outline-none focus:border-brand-green focus:ring-1 focus:ring-brand-green transition-all"
+                        placeholder="Your phone number"
+                      />
+                    </div>
+                  </div>
+                  <button 
+                    onClick={handleSaveProfile}
+                    disabled={isSaving}
+                    className="w-full bg-brand-green hover:bg-black text-white font-bold py-3 px-4 rounded-sm transition-colors mt-4 flex justify-center items-center gap-2"
+                  >
+                    {isSaving ? 'Saving...' : 'Save Changes'}
+                  </button>
+                </div>
               </div>
             )}
           </div>
