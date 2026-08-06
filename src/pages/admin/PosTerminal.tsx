@@ -133,10 +133,10 @@ export default function PosTerminal() {
   })).filter(c => c.count > 0);
 
   return (
-    <div className="flex flex-col lg:flex-row h-[calc(100vh-140px)] md:h-[calc(100vh-80px)] -mx-4 md:-mx-6 -my-4 md:-my-8 overflow-hidden bg-gray-50 relative">
+    <div className="flex flex-col lg:flex-row h-[calc(100vh-140px)] lg:h-[calc(100vh-80px)] -mx-4 md:-mx-6 -my-4 md:-my-8 overflow-hidden bg-gray-50 relative">
       
       {/* Left Area: Menu Selection */}
-      <div className="w-full lg:w-[65%] h-[55%] lg:h-full flex flex-col border-b lg:border-b-0 lg:border-r border-gray-200 relative z-0">
+      <div className="w-full lg:w-[65%] h-[60%] lg:h-full flex flex-col border-b lg:border-b-0 lg:border-r border-gray-200 relative z-0">
         
         {/* Search Bar */}
         <div className="p-2 md:p-4 bg-white border-b border-gray-200 shrink-0 shadow-sm">
@@ -169,8 +169,8 @@ export default function PosTerminal() {
         )}
 
         {/* Menu Grid */}
-        <div className="flex-1 overflow-y-auto p-2 md:p-6 custom-scrollbar">
-          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4 pb-16 lg:pb-0">
+        <div className="flex-1 overflow-y-auto p-2 md:p-6 custom-scrollbar relative">
+          <div className="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-2 md:gap-4 pb-20 lg:pb-0">
             {activeMenus.map(menu => (
               <button
                 key={menu.id}
@@ -191,7 +191,7 @@ export default function PosTerminal() {
         {groupedCategories.length > 0 && !searchQuery && (
           <button
             onClick={() => setIsMenuPopupOpen(true)}
-            className="lg:hidden absolute bottom-3 right-3 bg-brand-black text-brand-white px-5 py-2.5 rounded-full shadow-[0_10px_25px_rgba(0,0,0,0.3)] flex items-center gap-2 font-poppins font-semibold hover:bg-gray-800 transition-transform active:scale-95 z-20 border border-gray-700"
+            className="lg:hidden absolute bottom-4 right-4 bg-brand-black text-brand-white px-5 py-2.5 rounded-full shadow-[0_10px_25px_rgba(0,0,0,0.3)] flex items-center gap-2 font-poppins font-semibold hover:bg-gray-800 transition-transform active:scale-95 z-20 border border-gray-700"
           >
             <MenuIcon size={16} /> MENU
           </button>
@@ -199,7 +199,7 @@ export default function PosTerminal() {
       </div>
 
       {/* Right Area: Current Bill */}
-      <div className="w-full lg:w-[35%] h-[45%] lg:h-full bg-white flex flex-col shadow-[-4px_0_15px_rgba(0,0,0,0.05)] z-10 relative">
+      <div className="w-full lg:w-[35%] h-[40%] lg:h-full bg-white flex flex-col shadow-[-4px_0_15px_rgba(0,0,0,0.05)] z-10 relative">
         <div className="p-2 md:p-4 bg-brand-black text-brand-gold text-center font-poppins font-bold text-sm md:text-xl shrink-0">
           Current Order
         </div>

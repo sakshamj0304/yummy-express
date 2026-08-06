@@ -153,7 +153,7 @@ export default function KitchenDisplay() {
       </header>
 
       {/* Kanban Board */}
-      <div className="p-6 h-[calc(100vh-80px)] overflow-hidden flex gap-6">
+      <div className="p-4 md:p-6 h-auto lg:h-[calc(100vh-80px)] overflow-y-auto lg:overflow-hidden flex flex-col lg:flex-row gap-6">
         
         {/* NEW ORDERS COLUMN */}
         <div className="flex-1 flex flex-col bg-gray-950 rounded-2xl border border-gray-800 overflow-hidden shadow-xl">

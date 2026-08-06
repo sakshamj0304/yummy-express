@@ -52,7 +52,7 @@ export default function TableQRCodes() {
         </div>
       </div>
 
-      <div className="bg-white p-6 rounded-card shadow-sm border border-gray-100 mb-8 no-print flex gap-4 items-end">
+      <div className="bg-white p-6 rounded-card shadow-sm border border-gray-100 mb-8 no-print flex flex-col sm:flex-row gap-4 items-start sm:items-end">
         <div className="flex-1 max-w-xs">
           <label className="block text-sm font-medium text-gray-700 mb-1">Number of Tables</label>
           <input
@@ -73,7 +73,7 @@ export default function TableQRCodes() {
         {qrList.length > 0 && (
           <button
             onClick={handlePrint}
-            className="bg-brand-gold hover:bg-brand-orange text-brand-black font-poppins font-bold py-2 px-6 rounded-btn transition-colors flex items-center gap-2 ml-auto"
+            className="bg-brand-gold hover:bg-brand-orange text-brand-black font-poppins font-bold py-2 px-6 rounded-btn transition-colors flex items-center justify-center gap-2 w-full sm:w-auto sm:ml-auto"
           >
             <Printer size={18} />
             Print All QRs
@@ -82,8 +82,8 @@ export default function TableQRCodes() {
       </div>
 
       {qrList.length > 0 && (
-        <div id="print-area" className="bg-white p-8 rounded-card shadow-sm border border-gray-100">
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div id="print-area" className="bg-white p-4 sm:p-8 rounded-card shadow-sm border border-gray-100">
+          <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8">
             {qrList.map((tableNum) => (
               <div key={tableNum} className="flex flex-col items-center justify-center p-6 border-2 border-dashed border-gray-300 rounded-xl">
                 <h3 className="font-poppins font-bold text-2xl text-brand-black mb-1">Yummy Express</h3>
