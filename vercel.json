@@ -1,0 +1,9 @@
+{
+  "name": "yummy-express",
+  "rewrites": [
+    {
+      "source": "/(.*)",
+      "destination": "/index.html"
+    }
+  ]
+}

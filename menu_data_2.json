@@ -1,0 +1,157 @@
+[
+  {
+    "category": "Rice & Thali",
+    "items": [
+      { "name": "Dal Tadka Rice (Half)", "price": 70 },
+      { "name": "Dal Tadka Rice (Full)", "price": 100 },
+      { "name": "Rajma Chawal (Half)", "price": 70 },
+      { "name": "Rajma Chawal (Full)", "price": 100 },
+      { "name": "Choley Chawal (Half)", "price": 70 },
+      { "name": "Choley Chawal (Full)", "price": 100 },
+      { "name": "Dal Makhani Chawal (Half)", "price": 80 },
+      { "name": "Dal Makhani Chawal (Full)", "price": 110 },
+      { "name": "Rice Paneer Gravy (Half)", "price": 100 },
+      { "name": "Rice Paneer Gravy (Full)", "price": 140 },
+      { "name": "Plain Rice (Half)", "price": 70 },
+      { "name": "Plain Rice (Full)", "price": 110 },
+      { "name": "Jeera Rice (Half)", "price": 70 },
+      { "name": "Jeera Rice (Full)", "price": 110 },
+      { "name": "Veg Pulao (Half)", "price": 100 },
+      { "name": "Veg Pulao (Full)", "price": 130 },
+      { "name": "Paneer Pulao (Half)", "price": 100 },
+      { "name": "Paneer Pulao (Full)", "price": 150 },
+      { "name": "Mushroom Pulao (Half)", "price": 100 },
+      { "name": "Mushroom Pulao (Full)", "price": 150 },
+      { "name": "Mutter Paneer Pulao (Half)", "price": 110 },
+      { "name": "Mutter Paneer Pulao (Full)", "price": 160 },
+      { "name": "Mutter Pulao (Half)", "price": 80 },
+      { "name": "Mutter Pulao (Full)", "price": 130 },
+      { "name": "Fried Rice (Half)", "price": 100 },
+      { "name": "Fried Rice (Full)", "price": 130 },
+      { "name": "Mushroom Fried Rice (Half)", "price": 110 },
+      { "name": "Mushroom Fried Rice (Full)", "price": 160 },
+      { "name": "Garlic Fried Rice (Half)", "price": 110 },
+      { "name": "Garlic Fried Rice (Full)", "price": 160 },
+      { "name": "Paneer Fried Rice (Half)", "price": 110 },
+      { "name": "Paneer Fried Rice (Full)", "price": 160 },
+      { "name": "Schezwan Fried Rice (Half)", "price": 110 },
+      { "name": "Schezwan Fried Rice (Full)", "price": 160 },
+      { "name": "Pyaz Tamatar Rice (Half)", "price": 90 },
+      { "name": "Pyaz Tamatar Rice (Full)", "price": 130 },
+      { "name": "Signature Thali", "price": 179 },
+      { "name": "Deluxe Thali", "price": 209 },
+      { "name": "Tandoori Thali", "price": 249 }
+    ]
+  },
+  {
+    "category": "Salad & Papad",
+    "items": [
+      { "name": "Green Salad", "price": 50 },
+      { "name": "Kuchumber Salad", "price": 50 },
+      { "name": "Aloo Chana Chat", "price": 110 },
+      { "name": "Plain Papad", "price": 20 },
+      { "name": "Masala Papad", "price": 30 }
+    ]
+  },
+  {
+    "category": "Soups",
+    "items": [
+      { "name": "Tomato Soup", "price": 80 },
+      { "name": "Lemon Coriander Soup", "price": 99 },
+      { "name": "Hot & Sour Soup", "price": 90 },
+      { "name": "Manchow Soup", "price": 99 },
+      { "name": "Corn Soup", "price": 99 },
+      { "name": "Veg Soup", "price": 99 }
+    ]
+  },
+  {
+    "category": "Momos & Noodles",
+    "items": [
+      { "name": "Veg. Momos (6 Pcs.)", "price": 90 },
+      { "name": "Veg Fried Momos (8 Pcs.)", "price": 100 },
+      { "name": "Kurkure Veg. Momos (8 Pcs.)", "price": 160 },
+      { "name": "Paneer Momos (6 Pcs.)", "price": 110 },
+      { "name": "Paneer Fried Momos (8 Pcs.)", "price": 140 },
+      { "name": "Kurkure Paneer Momos (8 Pcs.)", "price": 190 },
+      { "name": "Tandoori Veg Momos (8 Pcs.)", "price": 160 },
+      { "name": "Tandoori Paneer Momos (8 Pcs.)", "price": 190 },
+      { "name": "Afghani Veg. Momos (8 Pcs.)", "price": 170 },
+      { "name": "Afghani Paneer Momos (8 Pcs.)", "price": 210 },
+      { "name": "Chilly Momos (8 Pcs.)", "price": 180 },
+      { "name": "Veg Noodles", "price": 90 },
+      { "name": "Hakka Noodles", "price": 130 },
+      { "name": "Chilly Garlic Noodles", "price": 120 },
+      { "name": "Schezwan Noodles", "price": 120 },
+      { "name": "Singapoori Noodles", "price": 130 },
+      { "name": "Paneer Noodles", "price": 130 },
+      { "name": "Mushroom Noodles", "price": 130 }
+    ]
+  },
+  {
+    "category": "South Indian",
+    "items": [
+      { "name": "Paper Dosa", "price": 80 },
+      { "name": "Onion Dosa", "price": 100 },
+      { "name": "Masala Dosa", "price": 100 },
+      { "name": "Jain Dosa", "price": 100 },
+      { "name": "Paneer Dosa", "price": 140 },
+      { "name": "Pizza Dosa", "price": 150 },
+      { "name": "Veg Cheese Dosa", "price": 150 },
+      { "name": "Special Dosa", "price": 150 },
+      { "name": "Plain Idli (2 Pcs.)", "price": 100 },
+      { "name": "Fried Idli (2 Pcs.)", "price": 120 },
+      { "name": "Plain Uttpam", "price": 100 },
+      { "name": "Mix Uttpam", "price": 130 },
+      { "name": "Cheese Corn Uttpam", "price": 150 },
+      { "name": "Paneer Onion Uttpam", "price": 150 },
+      { "name": "Veg Cheese Uttpam", "price": 150 },
+      { "name": "Sambhar (Extra)", "price": 50 },
+      { "name": "Poha", "price": 30 },
+      { "name": "Dry Fruit Poha", "price": 60 }
+    ]
+  },
+  {
+    "category": "Dilli Ke Chatore & Chaalbaz Chinese",
+    "items": [
+      { "name": "Choley Puri", "price": 80 },
+      { "name": "Choley Bhature", "price": 100 },
+      { "name": "Pav Bhaji", "price": 100 },
+      { "name": "Chilly Potato", "price": 90 },
+      { "name": "Spring Roll", "price": 90 },
+      { "name": "Veg Manchurian (Dry)", "price": 160 },
+      { "name": "Veg Manchurian (Gravy)", "price": 160 },
+      { "name": "Crispy Corn", "price": 150 },
+      { "name": "KFC Chaap", "price": 150 },
+      { "name": "Crispy Paneer", "price": 160 },
+      { "name": "Honey Chilly Potato", "price": 110 },
+      { "name": "Chilly Paneer (Dry)", "price": 230 },
+      { "name": "Chilly Paneer (Gravy)", "price": 230 },
+      { "name": "Chilly Chana", "price": 190 },
+      { "name": "Chilly Corn", "price": 190 },
+      { "name": "Chilly Mushroom", "price": 230 },
+      { "name": "Chilly Gobhi", "price": 200 },
+      { "name": "Fried Rice + Manchurian", "price": 200 },
+      { "name": "Noodles + Manchurian", "price": 200 },
+      { "name": "Fried Rice + Chilly Paneer", "price": 210 },
+      { "name": "Noodles + Chilly Paneer", "price": 210 }
+    ]
+  },
+  {
+    "category": "Pizzas",
+    "items": [
+      { "name": "Cheese Corn (Reg)", "price": 139 },
+      { "name": "Cheese Onion (Reg)", "price": 139 },
+      { "name": "Cheese Capsicum (Reg)", "price": 139 },
+      { "name": "Cheese Mushroom (Reg)", "price": 139 },
+      { "name": "Cheese Tomato (Reg)", "price": 139 },
+      { "name": "Margherita (Reg)", "price": 139 },
+      { "name": "Farm Villa (Reg)", "price": 229 },
+      { "name": "Veg Extra Supreme (Reg)", "price": 229 },
+      { "name": "Veg Exotic King (Reg)", "price": 229 },
+      { "name": "1st Love (Reg)", "price": 179 },
+      { "name": "Farmhouse (Reg)", "price": 179 },
+      { "name": "Makhani Delight (Reg)", "price": 249 },
+      { "name": "Miss Paprika (Reg)", "price": 209 }
+    ]
+  }
+]
