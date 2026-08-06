@@ -45,15 +45,15 @@ export default function AdminLayout() {
           </Link>
           <Link 
             to="/admin/pos" 
-            className={`block px-4 py-3 rounded-btn font-poppins font-bold transition-colors ${path === '/admin/pos' ? 'bg-brand-orange text-brand-white' : 'bg-gray-800 text-brand-gold hover:bg-gray-700'}`}
+            className={`block px-4 py-3 rounded-btn font-poppins font-medium transition-colors ${path === '/admin/pos' ? 'bg-brand-gold text-brand-black' : 'hover:bg-gray-800 hover:text-brand-orange'}`}
           >
-            🛒 POS (Billing)
+            POS (Billing)
           </Link>
           <Link 
             to="/admin/kitchen" 
-            className={`block px-4 py-3 rounded-btn font-poppins font-bold transition-colors ${path === '/admin/kitchen' ? 'bg-red-500 text-brand-white' : 'hover:bg-gray-800 hover:text-brand-orange'}`}
+            className={`block px-4 py-3 rounded-btn font-poppins font-medium transition-colors ${path === '/admin/kitchen' ? 'bg-brand-gold text-brand-black' : 'hover:bg-gray-800 hover:text-brand-orange'}`}
           >
-            👨‍🍳 Kitchen Display
+            Kitchen Display
           </Link>
           <Link 
             to="/admin/menu" 
@@ -162,8 +162,8 @@ export default function AdminLayout() {
                     <Link onClick={() => setIsMobileMenuOpen(false)} to="/admin" className={`block px-4 py-3 rounded-btn font-poppins font-medium transition-colors ${path === '/admin' ? 'bg-brand-gold text-brand-black' : 'hover:bg-gray-800 hover:text-brand-orange'}`}>Dashboard</Link>
                   )}
                   <Link onClick={() => setIsMobileMenuOpen(false)} to="/admin/orders" className={`block px-4 py-3 rounded-btn font-poppins font-medium transition-colors ${path === '/admin/orders' ? 'bg-brand-gold text-brand-black' : 'hover:bg-gray-800 hover:text-brand-orange'}`}>Live Orders</Link>
-                  <Link onClick={() => setIsMobileMenuOpen(false)} to="/admin/pos" className={`block px-4 py-3 rounded-btn font-poppins font-bold transition-colors ${path === '/admin/pos' ? 'bg-brand-orange text-brand-white' : 'bg-gray-800 text-brand-gold hover:bg-gray-700'}`}>🛒 POS (Billing)</Link>
-                  <Link onClick={() => setIsMobileMenuOpen(false)} to="/admin/kitchen" className={`block px-4 py-3 rounded-btn font-poppins font-bold transition-colors ${path === '/admin/kitchen' ? 'bg-red-500 text-brand-white' : 'hover:bg-gray-800 hover:text-brand-orange'}`}>👨‍🍳 Kitchen Display</Link>
+                  <Link onClick={() => setIsMobileMenuOpen(false)} to="/admin/pos" className={`block px-4 py-3 rounded-btn font-poppins font-medium transition-colors ${path === '/admin/pos' ? 'bg-brand-gold text-brand-black' : 'hover:bg-gray-800 hover:text-brand-orange'}`}>POS (Billing)</Link>
+                  <Link onClick={() => setIsMobileMenuOpen(false)} to="/admin/kitchen" className={`block px-4 py-3 rounded-btn font-poppins font-medium transition-colors ${path === '/admin/kitchen' ? 'bg-brand-gold text-brand-black' : 'hover:bg-gray-800 hover:text-brand-orange'}`}>Kitchen Display</Link>
                   <Link onClick={() => setIsMobileMenuOpen(false)} to="/admin/menu" className={`block px-4 py-3 rounded-btn font-poppins font-medium transition-colors ${path === '/admin/menu' ? 'bg-brand-gold text-brand-black' : 'hover:bg-gray-800 hover:text-brand-orange'}`}>Menu</Link>
                   <Link onClick={() => setIsMobileMenuOpen(false)} to="/admin/inventory" className={`block px-4 py-3 rounded-btn font-poppins font-medium transition-colors ${path === '/admin/inventory' ? 'bg-brand-gold text-brand-black' : 'hover:bg-gray-800 hover:text-brand-orange'}`}>Inventory</Link>
                   <Link onClick={() => setIsMobileMenuOpen(false)} to="/admin/qr" className={`block px-4 py-3 rounded-btn font-poppins font-medium transition-colors ${path === '/admin/qr' ? 'bg-brand-gold text-brand-black' : 'hover:bg-gray-800 hover:text-brand-orange'}`}>Table QRs</Link>
