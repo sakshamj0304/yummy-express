@@ -27,3 +27,7 @@ dist-ssr
 
 .env
 
+
+# raw generated photos (large originals)
+design-assets/raw/
+Gemini_Generated_Image_*.png

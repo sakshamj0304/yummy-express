@@ -49,13 +49,26 @@ export default {
           text: '#1F2937',        // Gray-800 for main text
           muted: '#6B7280',       // Gray-500 for muted text
         },
+        // customer home (dark, menu-card look)
+        ink: { DEFAULT: '#0B0B0B', 2: '#121212', 3: '#1A1A1A' },
+        flame: '#FF7A1A',
       },
       fontFamily: {
         poppins: ['Poppins', 'sans-serif'],
         inter: ['Inter', 'sans-serif'],
+        display: ['"Bebas Neue"', 'Impact', 'sans-serif'],
+        script: ['"Kaushan Script"', 'cursive'],
       },
       boxShadow: {
         soft: '0 8px 25px rgba(0,0,0,0.08)',
+      },
+      keyframes: {
+        marquee: { from: { transform: 'translateX(0)' }, to: { transform: 'translateX(-50%)' } },
+        'marquee-rev': { from: { transform: 'translateX(-50%)' }, to: { transform: 'translateX(0)' } },
+      },
+      animation: {
+        marquee: 'marquee 40s linear infinite',
+        'marquee-rev': 'marquee-rev 45s linear infinite',
       },
       borderRadius: {
         btn: '14px',

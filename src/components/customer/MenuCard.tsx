@@ -49,12 +49,12 @@ export default function MenuCard({ groupedItem }: { groupedItem: GroupedMenuItem
     <motion.div 
       initial={{ opacity: 0, y: 10 }}
       animate={{ opacity: 1, y: 0 }}
-      className="bg-brand-card rounded-2xl shadow-sm flex flex-col h-full border border-gray-200 relative overflow-hidden group hover:border-brand-green/30 hover:shadow-md transition-all"
+      className="bg-gradient-to-b from-[#181818] to-[#121212] rounded-2xl flex flex-col h-full border border-white/10 relative overflow-hidden group hover:border-flame/40 hover:-translate-y-1 hover:shadow-[0_20px_40px_-20px_rgba(255,122,26,0.35)] transition-all duration-300"
     >
       <div className="p-4 flex flex-col flex-grow relative overflow-hidden">
         <div className="flex items-center gap-2 mb-2.5">
           {/* Veg/Non-Veg Indicator */}
-          <div className="flex items-center justify-center w-4 h-4 border border-gray-300 rounded-sm shrink-0">
+          <div className="flex items-center justify-center w-4 h-4 border border-green-500/60 rounded-sm shrink-0">
             <div className={`w-2 h-2 rounded-full ${groupedItem.is_veg ? 'bg-green-600' : 'bg-red-600'}`}></div>
           </div>
           
@@ -64,7 +64,7 @@ export default function MenuCard({ groupedItem }: { groupedItem: GroupedMenuItem
               {tags.map((tag, idx) => {
                 const isBestseller = tag.toLowerCase() === 'bestseller' || tag.toLowerCase() === 'must try ✨';
                 return (
-                  <div key={idx} className={`text-[9px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider flex items-center gap-0.5 ${isBestseller ? 'text-brand-red bg-brand-red/10 border border-brand-red/20' : 'text-brand-muted bg-gray-100 border border-gray-200'}`}>
+                  <div key={idx} className={`text-[9px] font-bold px-2 py-0.5 rounded-sm uppercase tracking-wider flex items-center gap-0.5 ${isBestseller ? 'text-flame bg-flame/10 border border-flame/25' : 'text-white/55 bg-white/5 border border-white/10'}`}>
                     {isBestseller && <span>★</span>} {tag.replace(/✨|👨‍🍳|🌶️|🍰|🧀|🍔|🥤|🥗/g, '')}
                   </div>
                 )
@@ -73,22 +73,22 @@ export default function MenuCard({ groupedItem }: { groupedItem: GroupedMenuItem
           )}
         </div>
 
-        <h3 className="font-poppins font-semibold text-brand-text text-lg mb-1.5 pr-2">{groupedItem.baseName}</h3>
+        <h3 className="font-poppins font-semibold text-white text-lg mb-1.5 pr-2">{groupedItem.baseName}</h3>
         
-        <p className="text-brand-muted text-xs font-inter line-clamp-2 mb-5 leading-relaxed">{groupedItem.description}</p>
+        <p className="text-white/50 text-xs font-inter line-clamp-2 mb-5 leading-relaxed">{groupedItem.description}</p>
 
         <div className="mt-auto space-y-4">
           {/* Variant Selector (if multiple variants exist) */}
           {groupedItem.variants.length > 1 && (
-            <div className="flex bg-gray-100 rounded-lg p-1 border border-gray-200">
+            <div className="flex bg-white/5 rounded-lg p-1 border border-white/10">
               {groupedItem.variants.map((variant, idx) => (
                 <button
                   key={variant.id}
                   onClick={() => setSelectedVariantIdx(idx)}
                   className={`flex-1 text-xs font-semibold py-1.5 rounded-md transition-all ${
                     selectedVariantIdx === idx 
-                      ? 'bg-brand-green text-white shadow-sm' 
-                      : 'text-brand-muted hover:text-brand-text hover:bg-gray-200/50'
+                      ? 'bg-flame text-black shadow-sm' 
+                      : 'text-white/55 hover:text-white hover:bg-white/10'
                   }`}
                 >
                   {getVariantLabel(variant.name, groupedItem.baseName)}
@@ -99,21 +99,21 @@ export default function MenuCard({ groupedItem }: { groupedItem: GroupedMenuItem
 
           {/* Price and Add/Quantity Button */}
           <div className="flex items-center justify-between">
-            <p className="text-brand-text font-poppins font-bold text-lg">₹{activeItem.price}</p>
+            <p className="text-white font-poppins font-bold text-lg">₹{activeItem.price}</p>
             
             {cartItem && activeAddons.length === 0 ? (
               // Interactive Quantity Counter
-              <div className="flex items-center bg-brand-red/10 border border-brand-red/20 rounded-lg overflow-hidden h-9 shadow-sm">
+              <div className="flex items-center bg-flame/10 border border-flame/30 rounded-lg overflow-hidden h-9 shadow-sm">
                 <button 
                   onClick={() => updateQuantity(cartItem.cartItemId, cartItem.quantity - 1)}
-                  className="w-8 h-full flex items-center justify-center text-brand-red hover:bg-brand-red hover:text-white transition-colors"
+                  className="w-8 h-full flex items-center justify-center text-flame hover:bg-flame hover:text-black transition-colors"
                 >
                   <Minus size={14} strokeWidth={3} />
                 </button>
-                <span className="w-6 text-center text-brand-text font-bold text-sm bg-white h-full flex items-center justify-center">{cartItem.quantity}</span>
+                <span className="w-6 text-center text-white font-bold text-sm bg-white/5 h-full flex items-center justify-center">{cartItem.quantity}</span>
                 <button 
                   onClick={() => updateQuantity(cartItem.cartItemId, cartItem.quantity + 1)}
-                  className="w-8 h-full flex items-center justify-center text-brand-red hover:bg-brand-red hover:text-white transition-colors"
+                  className="w-8 h-full flex items-center justify-center text-flame hover:bg-flame hover:text-black transition-colors"
                 >
                   <Plus size={14} strokeWidth={3} />
                 </button>
@@ -122,13 +122,13 @@ export default function MenuCard({ groupedItem }: { groupedItem: GroupedMenuItem
               // Add Button
               <button 
                 onClick={handleAddClick}
-                className="bg-brand-red hover:bg-brand-red/90 text-white shadow-sm font-poppins font-bold h-9 px-6 rounded-lg transition-all text-sm relative"
+                className="bg-flame hover:bg-brand-gold text-black shadow-sm font-poppins font-bold h-9 px-6 rounded-lg transition-all text-sm relative"
               >
                 ADD
                 {activeAddons.length > 0 && (
                   <span className="absolute -top-1 -right-1 flex h-3 w-3">
-                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-orange opacity-75"></span>
-                    <span className="relative inline-flex rounded-full h-3 w-3 bg-brand-orange border border-[#1E1E22]"></span>
+                    <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-brand-gold opacity-75"></span>
+                    <span className="relative inline-flex rounded-full h-3 w-3 bg-brand-gold border border-[#121212]"></span>
                   </span>
                 )}
               </button>
@@ -151,20 +151,20 @@ export default function MenuCard({ groupedItem }: { groupedItem: GroupedMenuItem
               initial={{ opacity: 0, scale: 0.9, y: 20 }}
               animate={{ opacity: 1, scale: 1, y: 0 }}
               exit={{ opacity: 0, scale: 0.9, y: 20 }}
-              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm bg-[#18181B] border border-gray-800 rounded-2xl shadow-2xl z-50 flex flex-col overflow-hidden"
+              className="fixed top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[90%] max-w-sm bg-[#141414] border border-white/10 rounded-2xl shadow-2xl z-50 flex flex-col overflow-hidden"
             >
-              <div className="flex justify-between items-center p-4 border-b border-gray-200 bg-gray-50">
+              <div className="flex justify-between items-center p-4 border-b border-white/10 bg-white/5">
                 <div>
-                  <h3 className="font-poppins font-bold text-brand-text">Customize {activeItem.name}</h3>
-                  <p className="text-xs text-brand-muted font-medium">₹{activeItem.price}</p>
+                  <h3 className="font-poppins font-bold text-white">Customize {activeItem.name}</h3>
+                  <p className="text-xs text-white/50 font-medium">₹{activeItem.price}</p>
                 </div>
-                <button onClick={() => setIsModalOpen(false)} className="text-gray-400 hover:text-brand-red bg-white border border-gray-200 rounded-full p-1.5 transition-colors">
+                <button onClick={() => setIsModalOpen(false)} className="text-white/60 hover:text-flame bg-white/5 border border-white/10 rounded-full p-1.5 transition-colors">
                   <X size={18} />
                 </button>
               </div>
               
-              <div className="p-4 max-h-[50vh] overflow-y-auto custom-scrollbar bg-white">
-                <h4 className="font-semibold text-sm mb-3 text-brand-muted">Add-ons</h4>
+              <div className="p-4 max-h-[50vh] overflow-y-auto custom-scrollbar bg-transparent">
+                <h4 className="font-semibold text-sm mb-3 text-white/50">Add-ons</h4>
                 <div className="space-y-2">
                   {activeAddons.map(addon => {
                     const isSelected = selectedAddons.some(a => a.id === addon.id);
@@ -173,31 +173,31 @@ export default function MenuCard({ groupedItem }: { groupedItem: GroupedMenuItem
                         key={addon.id}
                         onClick={() => toggleAddon(addon)}
                         className={`w-full flex justify-between items-center p-3 rounded-xl border transition-all ${
-                          isSelected ? 'border-brand-green bg-brand-green/5' : 'border-gray-200 hover:border-gray-300 bg-white'
+                          isSelected ? 'border-flame bg-flame/10' : 'border-white/10 hover:border-white/25 bg-white/5'
                         }`}
                       >
                         <div className="flex items-center gap-3">
                           <div className={`w-5 h-5 rounded flex items-center justify-center border ${
-                            isSelected ? 'bg-brand-green border-brand-green text-white' : 'border-gray-300 text-transparent'
+                            isSelected ? 'bg-flame border-flame text-black' : 'border-white/25 text-transparent'
                           }`}>
                             <Check size={14} strokeWidth={3} />
                           </div>
-                          <span className={`font-medium ${isSelected ? 'text-brand-green' : 'text-brand-text'}`}>{addon.name}</span>
+                          <span className={`font-medium ${isSelected ? 'text-flame' : 'text-white'}`}>{addon.name}</span>
                         </div>
-                        <span className="text-sm font-semibold text-brand-muted">+₹{addon.price}</span>
+                        <span className="text-sm font-semibold text-white/55">+₹{addon.price}</span>
                       </button>
                     )
                   })}
                 </div>
               </div>
               
-              <div className="p-4 border-t border-gray-200 bg-gray-50 flex justify-between items-center">
-                <div className="font-poppins font-bold text-lg text-brand-text">
-                  Total: <span className="text-brand-green">₹{activeItem.price + selectedAddons.reduce((sum, a) => sum + a.price, 0)}</span>
+              <div className="p-4 border-t border-white/10 bg-white/5 flex justify-between items-center">
+                <div className="font-poppins font-bold text-lg text-white">
+                  Total: <span className="text-flame">₹{activeItem.price + selectedAddons.reduce((sum, a) => sum + a.price, 0)}</span>
                 </div>
                 <button 
                   onClick={handleConfirmAddons}
-                  className="bg-brand-red text-white shadow-sm font-bold py-2.5 px-6 rounded-xl hover:bg-brand-red/90 transition-colors"
+                  className="bg-flame text-black shadow-sm font-bold py-2.5 px-6 rounded-xl hover:bg-brand-gold transition-colors"
                 >
                   Add to Cart
                 </button>
